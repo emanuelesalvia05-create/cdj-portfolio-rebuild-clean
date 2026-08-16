@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CDJ Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="device">
+  <section class="displayFrame">
+    <div class="lcd">
+      <div class="lcdTop">
+        <div class="lcdDate" id="lcdDate">2026 08</div>
+        <div class="lcdMode"><span>BROWSE</span><b id="topGenre">[ ROOT ]</b></div>
+      </div>
+
+      <div class="lcdBody">
+        <div class="browserPane">
+          <div class="columnHeader"><span>NO.</span><span>TITLE</span><span>TYPE</span></div>
+          <div id="rows"></div>
+          <div class="browserBottom">
+            <span id="crumb">ROOT</span>
+            <span id="itemCount">05 ITEMS</span>
+          </div>
+        </div>
+
+        <aside class="infoPane">
+          <div class="infoTitle">
+            <span class="icon">♟</span>
+            <strong id="infoTitle">PORTFOLIO</strong>
+          </div>
+
+          <div class="infoClock">
+            <span>◷</span><b id="duration">--:--</b>
+          </div>
+
+          <div class="metaRows">
+            <div><small>BPM</small><strong id="bpm">—</strong></div>
+            <div><small>KEY</small><strong id="key">—</strong></div>
+            <div><small>TYPE</small><strong id="type">FOLDER</strong></div>
+          </div>
+
+          <div class="rating" id="rating">★★★★★</div>
+
+          <div id="preview" class="preview">
+            <div class="folderPreview" id="folderPreview">
+              <span class="folderIcon">▰</span>
+              <strong id="folderName">ROOT</strong>
+              <small id="folderCount">5 ITEMS</small>
+            </div>
+          </div>
+
+          <div class="infoFooter">
+            <span id="previewLabel">SELECT / ENTER</span>
+            <span id="positionLabel">1 / 5</span>
+          </div>
+        </aside>
+      </div>
+
+      <div class="lcdTransport">
+        <div class="readout">
+          <small>PLAYER</small>
+          <strong>1</strong>
+        </div>
+        <div class="readout">
+          <small>TRACK</small>
+          <strong id="trackNum">01</strong>
+        </div>
+        <div class="readout timeReadout">
+          <div class="timeMode"><span>REMAIN</span><b id="timeMode">ELAPSED</b></div>
+          <strong id="time">00:00</strong>
+        </div>
+        <div class="readout">
+          <small>QUANTIZE</small>
+          <strong>00.0</strong>
+        </div>
+        <div class="readout tempoReadout">
+          <small>TEMPO</small>
+          <strong id="tempoText">+0.0%</strong>
+          <input id="tempo" type="range" min="-8" max="8" value="0" step="0.1" aria-label="Tempo">
+        </div>
+      </div>
+
+      <div class="waveArea" id="waveArea">
+        <canvas id="wave" width="1200" height="86"></canvas>
+        <i id="playhead"></i>
+        <div class="cueMarker">CUE</div>
+      </div>
+
+      <div class="lcdBottom">
+        <span id="statusDot" class="statusDot"></span>
+        <b id="status">READY</b>
+        <span class="lcdHints">↑↓ BROWSE &nbsp; ENTER LOAD &nbsp; SPACE PLAY &nbsp; ← BACK</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="hardware">
+    <div class="leftHardware">
+      <button class="squareButton" id="back"><b>BACK</b><small>RETURN</small></button>
+      <button class="squareButton" id="infoButton"><b>INFO</b><small>DISPLAY</small></button>
+    </div>
+
+    <div class="jogWrap">
+      <div class="jog" id="jog">
+        <div class="jogTicks"></div>
+        <div class="jogCenter"><b id="jogText">BROWSE</b><small>SCROLL / DRAG</small></div>
+        <i class="jogMarker"></i>
+      </div>
+      <div class="jogCaption">NEEDLE SEARCH / BROWSE</div>
+    </div>
+
+    <div class="mainControls">
+      <div class="navButtons">
+        <button id="prev">▲<small>UP</small></button>
+        <button id="enter">ENTER<small>LOAD / OPEN</small></button>
+        <button id="next">▼<small>DOWN</small></button>
+      </div>
+      <div class="transportButtons">
+        <button id="cue" class="cueButton">CUE<small>RETURN TO START</small></button>
+        <button id="play" class="playButton"><span id="playIcon">▶</span><small>PLAY / PAUSE</small></button>
+      </div>
+    </div>
+
+    <div class="rightHardware">
+      <div class="ledRow"><i id="audioLed"></i><span>AUDIO</span></div>
+      <div class="keyHints">
+        <span>ENTER — OPEN</span>
+        <span>SPACE — PLAY</span>
+        <span>C — CUE</span>
+        <span>ESC — CLOSE</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="viewer">
+  <button id="close">×</button>
+  <img id="viewerImg" alt="">
+  <div class="viewerBar">
+    <button id="vprev">←</button>
+    <span id="viewerTitle"></span>
+    <button id="vnext">→</button>
+  </div>
+</div>
+
+<audio id="audio" preload="metadata"></audio>
+<script src="app.js"></script>
+</body>
+</html>
